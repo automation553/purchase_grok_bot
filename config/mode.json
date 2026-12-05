@@ -1,0 +1,65 @@
+{
+  "_readme": "Single mode switch for the Purchase agent. Edit ONLY when the user says so. mode TESTING = all writes go to the TEST environment and every draft goes to test_recipient only. mode LIVE = real environment, drafts go to real vendors (still drafts only; the agent never sends). PUBLISHED COPY: the Google Drive / Sheets ids are placeholders (tab ids 0). The real ids are in the private Drive copy (Purchase/Templates/mode.json, and Purchase-TEST/Templates/mode.json). Replace them before running against real sheets.",
+  "mode": "TESTING",
+  "alias_ready": false,
+  "sender_from": "automation@prakash.com",
+  "reply_to_text": "automation@prakash.com",
+  "test_recipient": "automation@prakash.com",
+  "future_alias": "source@prakash.com",
+  "_future_switch": "When the user says the alias is ready: set alias_ready=true, sender_from and reply_to_text to the alias, and add 'to:<alias>' to the reply search. Not before.",
+  "environments": {
+    "TESTING": {
+      "folder_root": "<TEST folder_root: Google Drive id>",
+      "folder_templates": "<TEST folder_templates: Google Drive id>",
+      "folder_rfqs": "<TEST folder_rfqs: Google Drive id>",
+      "folder_rfqs_month": {
+        "2026-12": "<TEST RFQs month folder id>"
+      },
+      "folder_archive": "<TEST folder_archive: Google Drive id>",
+      "register_id": "<TEST register_id: Google Drive id>",
+      "register_tabs": {
+        "RFQs": 0,
+        "Vendor Lines": 0,
+        "Item Lines": 0,
+        "Prices": 0,
+        "Unmatched Replies": 0,
+        "Holidays": 0,
+        "Read Me": 0,
+        "Control": 0
+      },
+      "vendor_master_id": "<TEST vendor_master_id: Google Drive id>",
+      "vendor_master_tabs": {
+        "Vendor Master": 0,
+        "Read Me": 0
+      }
+    },
+    "LIVE": {
+      "folder_root": "<LIVE folder_root: Google Drive id>",
+      "folder_templates": "<LIVE folder_templates: Google Drive id>",
+      "folder_rfqs": "<LIVE folder_rfqs: Google Drive id>",
+      "folder_rfqs_month": {
+        "2026-12": "<LIVE RFQs month folder id>"
+      },
+      "folder_archive": "<LIVE folder_archive: Google Drive id>",
+      "register_id": "<LIVE register_id: Google Drive id>",
+      "register_tabs": {
+        "RFQs": 0,
+        "Vendor Lines": 0,
+        "Item Lines": 0,
+        "Prices": 0,
+        "Unmatched Replies": 0,
+        "Holidays": 0,
+        "Read Me": 0,
+        "Control": 0
+      },
+      "vendor_master_id": "<LIVE vendor_master_id: Google Drive id>",
+      "vendor_master_tabs": {
+        "Vendor Master": 0,
+        "Read Me": 0
+      }
+    }
+  },
+  "allow_apollo": false,
+  "_apollo": "Apollo (including proposing a credit spend or revealing a named contact) is allowed only when mode is LIVE. In TESTING, do not use Apollo at all and do not propose reveals; use only website and directory contacts.",
+  "_auto_followup": "Sending rule of 5 Dec 2026: RFQ and clarification emails are drafts only. Follow-up 1 and 2 are sent automatically by the follow-up sender routine only when scripts/auto_followup.py says SEND (all conditions true). The ON/OFF switch is the Control tab of the register (row 'Auto follow-up'). In TESTING an automatic send may go ONLY to test_recipient."
+}

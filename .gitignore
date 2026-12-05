@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+.cache/
+.DS_Store
+# generated test output and local data: never commit
+tests/load_out/
+e2e/
+dryrun/
+live/
+samples/
+retired/
+backups/
+*.b64
+*.xlsx
+*.pdf
+*.png
+# exports of the registers and mail (real contents)
+/tmp/
+*Register*.csv
+sent.json
+inbox.json
+emails.json
+unsent.json
+plan.json
+# secrets
+.env
+*.key
+*token*
